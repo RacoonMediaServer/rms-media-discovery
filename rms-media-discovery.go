@@ -96,7 +96,7 @@ func main() {
 	if cfg.DisableAccessControl {
 		usersService = mocks.NewMockUsersAllAllowed()
 	}
-	torrentService := torrents.New(accountsService)
+	torrentService := torrents.New(accountsService, cfg.RutrackerIndex)
 
 	srv := server.Server{
 		Movies:   movies.New(accountsService, &proxyurl.Maker{BaseURL: mirrorURL}),

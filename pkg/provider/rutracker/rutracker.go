@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"os"
 	"strings"
 	"sync"
 
@@ -13,6 +14,7 @@ import (
 	"github.com/RacoonMediaServer/rms-media-discovery/pkg/model"
 	"github.com/RacoonMediaServer/rms-media-discovery/pkg/provider"
 	"github.com/RacoonMediaServer/rms-media-discovery/pkg/requester"
+	"github.com/RacoonMediaServer/rms-media-discovery/pkg/rutrackerdb"
 	"github.com/apex/log"
 )
 
@@ -32,6 +34,7 @@ type ruTrackerProvider struct {
 	log    *log.Entry
 	access model.AccessProvider
 	s      provider.CaptchaSolver
+	dump   *rutrackerdb.DB
 
 	mu      sync.RWMutex
 	cookies map[string][]*http.Cookie
@@ -48,12 +51,52 @@ type session struct {
 }
 
 func NewProvider(access model.AccessProvider, solver provider.CaptchaSolver) provider.TorrentsProvider {
-	return &ruTrackerProvider{
+	return NewProviderWithIndex(access, solver, "")
+}
+
+// NewProviderWithIndex creates a RuTracker provider that falls back to a local dump
+// database when live search fails. An empty or unreadable indexPath keeps live-only behaviour.
+func NewProviderWithIndex(access model.AccessProvider, solver provider.CaptchaSolver, indexPath string) provider.TorrentsProvider {
+	p := &ruTrackerProvider{
 		log:     log.WithField("from", "rutracker"),
 		access:  access,
 		cookies: make(map[string][]*http.Cookie),
 		s:       solver,
 	}
+	p.openDump(indexPath)
+	return p
+}
+
+func (r *ruTrackerProvider) openDump(indexPath string) {
+	if indexPath == "" {
+		return
+	}
+	if _, err := os.Stat(indexPath); err != nil {
+		r.log.Warnf("rutracker dump unavailable (%s): %s", indexPath, err)
+		return
+	}
+	db, err := rutrackerdb.Open(indexPath)
+	if err != nil {
+		r.log.Warnf("rutracker dump open failed (%s): %s", indexPath, err)
+		return
+	}
+	if err := db.Ping(); err != nil {
+		_ = db.Close()
+		r.log.Warnf("rutracker dump is not readable (%s): %s", indexPath, err)
+		return
+	}
+	r.dump = db
+	r.log.Infof("rutracker dump index opened: %s", indexPath)
+}
+
+// Close releases the dump database handle, if it was opened.
+func (r *ruTrackerProvider) Close() error {
+	if r.dump == nil {
+		return nil
+	}
+	err := r.dump.Close()
+	r.dump = nil
+	return err
 }
 
 func (r *ruTrackerProvider) ID() string {
@@ -79,6 +122,25 @@ func (r *ruTrackerProvider) SearchTorrents(ctx context.Context, q model.SearchQu
 	l := utils.LogFromContext(ctx, r.ID())
 	applySearchHints(&q)
 
+	result, err := r.searchLive(ctx, q, l)
+	if err == nil {
+		return result, nil
+	}
+	if r.dump == nil {
+		return nil, err
+	}
+
+	l.Warnf("live search failed (%s), falling back to dump", err)
+	found, dumpErr := r.searchDump(q)
+	if dumpErr != nil {
+		l.Errorf("dump search failed: %s", dumpErr)
+		return nil, err
+	}
+	l.Infof("dump fallback found %d records", len(found))
+	return found, nil
+}
+
+func (r *ruTrackerProvider) searchLive(ctx context.Context, q model.SearchQuery, l *log.Entry) ([]model.Torrent, error) {
 	var lastErr error
 	for {
 		cred, err := r.access.GetCredentials("rutracker")

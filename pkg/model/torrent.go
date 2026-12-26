@@ -15,7 +15,10 @@ type Torrent struct {
 	Link    string
 	SizeMB  uint64
 	Seeders uint
-	Info    heuristic.Info
+	// SeedersUnknown is set when the source has no seeder data (dump fallback).
+	// Ranking must not treat Seeders == 0 as a dead torrent in that case.
+	SeedersUnknown bool
+	Info           heuristic.Info
 
 	DetailLink string
 	Downloader DownloadFunc

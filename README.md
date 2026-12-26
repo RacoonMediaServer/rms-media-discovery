@@ -74,6 +74,19 @@ docker build -t rms-media-discovery .
 docker run -p 8080:8080 rms-media-discovery 
 ```
 
+The RuTracker dump database is not copied into the image (~7 GiB). Mount it as a volume and point the service at it with
+`"rutrackerIndex"` in the config or `RMS_RUTRACKER_INDEX`:
+
+```bash
+docker run -p 8080:8080 \
+  -v /media/rutracker-index:/data/rutracker:ro \
+  -e RMS_RUTRACKER_INDEX=/data/rutracker/rutracker-20260927.db \
+  rms-media-discovery
+```
+
+If live RuTracker search fails (no account, Cloudflare, expired session, network) and the index is readable, the
+provider searches the dump and returns magnet links. An empty successful live response is left empty.
+
 ## Accounts management
 
 Some external systems need user accounts or limited API keys for providing functionality. You can register and append

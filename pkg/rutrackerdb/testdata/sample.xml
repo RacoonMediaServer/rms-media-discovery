@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<torrents>
+<torrent id="4435982" registred_at="2013.05.10 17:53:00" unixts="1368193980" size="7039207924">
+ <title>Orchestral Manoeuvres in The Dark • OMD Live • Architecture and Morality and More [2013, Synth-Pop, BDRip 1080p]</title>
+ <torrent hash="5BFBEB7C5643B9E54A66179463A1EF05B2567720" tracker_id="1"/>
+ <forum id="1913">Музыкальное видео - Музыкальное HD видео - Электронная музыка (HD Видео)</forum>
+ <content><![CDATA[Live & Acoustic show. Fake closer: </torrent> must not split the record.]]></content>
+ <file size="7039207924" name="O.M.D. - Live Architecture &amp; Morality &amp; More (2007).mkv"/>
+</torrent>
+<torrent id="904716" registred_at="2008.06.02 19:26:00" unixts="1212420360" size="4480798384">
+ <title>The Best of the Seventies disc 2 - видеоколлекция хитов 70-х годов диск 2 [2008, Rock, Pop, DVD5]</title>
+ <torrent hash="5C07C3BBF0790A88D5E38F196E84ECD86E8A5269" tracker_id="1"/>
+ <forum id="2261">Музыкальное видео - Неофициальные DVD видео - Зарубежная и Отечественная Рок-музыка (Неофициальные DVD Видео)</forum>
+ <content>plain content with raw &amp; entity and more text</content>
+ <dir name="BestOf70vol2">
+  <file size="6527447" name="Best70s2.png"/>
+  <dir name="VIDEO_TS">
+   <file size="16384" name="VIDEO_TS.IFO"/>
+   <file size="1048954880" name="VTS_01_1.VOB"/>
+  </dir>
+ </dir>
+</torrent>
+<torrent id="6442681" registred_at="2023.11.16 21:31:00" unixts="1700159460" size="4697640007">
+ <title>[УДАЛЕНО] Оппенгеймер / Oppenheimer [2023, BDRip]</title>
+ <torrent hash="B59414606A7D5A8AFEA45A1BE305A89A56BD91F6" tracker_id="0"/>
+ <forum id="7">Кино, Видео и ТВ - Зарубежное кино</forum>
+ <del/>
+ <content/>
+ <file size="4697640007" name="Oppenheimer (2023) BDRip.mkv"/>
+</torrent>
+<torrent id="5873270" registred_at="2023.05.18 22:22:00" unixts="1684437720" size="166476203398">
+ <title>Невероятные приключения ДжоДжо / JoJo Stardust Crusaders [2014, BDRemux] [1080p]</title>
+ <torrent hash="90DB909FBA522D18DB6FC631B3E7B5FDEBACD94B" tracker_id="4"/>
+ <forum id="1105">Кино, Видео и ТВ - Аниме - Аниме (HD Video)</forum>
+ <content><![CDATA[anime]]></content>
+ <dir name="JoJo">
+  <file size="100" name="ep01.mkv"/>
+ </dir>
+ <old hash="A8BF0E89F676733AA88B3CBEE3A37DB56BC1B1B0" time="2020.03.31 00:42:00" unixts="1585604520">Невероятные приключения ДжоДжо (сезон 1)</old>
+</torrent>
+<torrent id="3684129" registred_at="2011.08.08 16:33:00" unixts="1312806780" size="21177324660">
+ <title><![CDATA[Reamonn: Eleven - Live & Acoustic at the Casino [2010, Blu-ray]]]></title>
+ <torrent hash="5C2F707ABB549558AE7C33E4AEC71170334E3432" tracker_id="1"/>
+ <forum id="1795">Музыкальное видео - Музыкальное HD видео - Зарубежный рок (HD Видео)</forum>
+ <content/>
+ <file size="21177324660" name="reamonn.iso"/>
+</torrent>
+<torrent id="1001" registred_at="2020.01.02 03:04:05" unixts="1577934245" size="1500000000">
+ <title>Матрица / The Matrix [1999, BDRip 1080p]</title>
+ <torrent hash="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" tracker_id="3"/>
+ <forum id="7">Кино, Видео и ТВ - Зарубежное кино</forum>
+ <del dead="false"/>
+ <content/>
+ <file size="1500000000" name="matrix.mkv"/>
+</torrent>
+</torrents>

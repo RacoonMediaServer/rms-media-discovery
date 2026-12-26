@@ -20,5 +20,6 @@
   },
   "disableAccessControl": false,
   "preferIPv6": false,
+  "rutrackerIndex": "",
   "mirrorBaseURL": "https://api.racoondev.top/mirror/"
 }

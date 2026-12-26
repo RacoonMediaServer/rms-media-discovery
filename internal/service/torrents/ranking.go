@@ -134,9 +134,10 @@ func rank(torrents []model.Torrent, q model.SearchQuery) []model.Torrent {
 		})
 	}
 
-	// фильтруем раздачи, у которых нету сидов - они все равно бесполезны
+	// фильтруем раздачи, у которых нету сидов - они все равно бесполезны.
+	// Дамп RuTracker не содержит сидов: такие записи оставляем (SeedersUnknown).
 	ctx.filter(func(t *model.Torrent) bool {
-		return t.Seeders == 0
+		return t.Seeders == 0 && !t.SeedersUnknown
 	})
 
 	if q.Type != media.Other {

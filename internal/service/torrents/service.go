@@ -28,10 +28,11 @@ type TaskStatus struct {
 }
 
 type Service struct {
-	provider provider.TorrentsProvider
-	log      *log.Entry
-	gen      *shortid.Shortid
-	links    sync.Map
+	provider  provider.TorrentsProvider
+	rutracker provider.TorrentsProvider
+	log       *log.Entry
+	gen       *shortid.Shortid
+	links     sync.Map
 
 	tasks  sync.Map
 	ctx    context.Context
@@ -39,16 +40,18 @@ type Service struct {
 	wg     sync.WaitGroup
 }
 
-func New(access model.AccessProvider) *Service {
+func New(access model.AccessProvider, rutrackerIndex string) *Service {
+	rt := rutracker.NewProviderWithIndex(access, provider.NewCaptchaSolverMonitor(_captcha.NewSolver(access)), rutrackerIndex)
 	s := Service{
 		provider: aggregator.NewTorrentProvider(aggregator.PriorityPolicy, []provider.TorrentsProvider{
-			rutracker.NewProvider(access, provider.NewCaptchaSolverMonitor(_captcha.NewSolver(access))),
+			rt,
 			rutor.NewProvider(),
 			thepiratebay.New(),
 			anidub.New(),
 		}),
-		log: log.WithField("from", "torrents"),
-		gen: shortid.MustNew(1, shortid.DefaultABC, uint64(time.Now().Nanosecond())),
+		rutracker: rt,
+		log:       log.WithField("from", "torrents"),
+		gen:       shortid.MustNew(1, shortid.DefaultABC, uint64(time.Now().Nanosecond())),
 	}
 
 	s.ctx, s.cancel = context.WithCancel(context.Background())
@@ -65,4 +68,7 @@ func New(access model.AccessProvider) *Service {
 func (s *Service) Stop() {
 	s.cancel()
 	s.wg.Wait()
+	if c, ok := s.rutracker.(interface{ Close() error }); ok {
+		_ = c.Close()
+	}
 }
