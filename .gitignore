@@ -29,3 +29,6 @@
 #GoLand
 .idea
 
+# Local RuTracker XML dumps
+resources/
+
